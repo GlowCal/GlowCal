@@ -1,154 +1,730 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GlowCal | Resource Hub</title>
-    <link rel="stylesheet" href="Style.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCal Website</title>
+
     <style>
-        .article-img-box {
-            display: inline-block;
-            width: 30%;
-            vertical-align: middle;
-            text-align: center;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .article-img-box img {
-            width: 220px;
-            height: auto;
-            border: 1px solid lightgray;
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #222222;
+            background-color: #faf7f2;
+        }
+
+        img {
+            max-width: 100%;
             border-radius: 8px;
         }
-        .article-text-box {
-            display: inline-block;
-            width: 66%;
-            vertical-align: middle;
-            padding-left: 15px;
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-        .media-box {
+
+        /* HEADER */
+
+        .header {
             background-color: white;
-            border: 1px solid lightgray;
-            border-radius: 8px;
-            padding: 25px;
-            margin-top: 15px;
-            margin-bottom: 25px;
+            padding: 15px 0;
+            border-bottom: 1px solid lightgray;
+        }
+
+        .nav_logo {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 25px;
+        }
+
+        .nav_logo a {
+            color: #593b2b;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav, .nav__links, .nav__links li {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .nav__links li {
+            margin-right: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: brown;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #593b2b;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 10px;
+        }
+
+        /* HOME */
+
+        .home {
+            background-color: #222222;
+            background-image:
+                linear-gradient(rgba(30,20,14,.4), rgba(30,20,14,.5)),
+                url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600&auto=format&fit=crop&q=85");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
             text-align: center;
         }
-        .infographic-img {
-            width: 380px;
-            height: auto;
-            border: 1px solid lightgray;
-            border-radius: 8px;
+
+        .home h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
         }
-        figcaption {
-            font-style: italic;
-            color: #555555;
-            margin-top: 10px;
-            font-size: 14px;
+
+        .home p {
+            margin: 0 auto 25px;
+            max-width: 600px;
         }
-        .links-list {
+
+        /* ABOUT US */
+
+        .about-us-section {
+            padding: 60px 0;
+        }
+
+        .about-image, .about-content {
+            display: inline-block;
+            width: 48%;
+            vertical-align: middle;
+        }
+
+        .about-image {
+            margin-right: 3%;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 280px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .eyebrow {
+            color: brown;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .about-content h2 {
+            margin: 10px 0;
+            color: #593b2b;
+        }
+
+        .about-content p, .highlights {
+            margin-top: 12px;
+        }
+
+        .highlights {
             padding-left: 20px;
-            margin-top: 10px;
+        }
+
+        .highlights li {
+            margin: 8px 0;
+        }
+
+        /* MY SECTIONS */
+
+        .glow-section {
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .glow-title {
+            color: #593b2b;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .glow-description {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        /* CALORIE CALCULATOR */
+
+        .calculator-box {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .calculator-box label {
+            display: block;
+            margin: 12px 0 5px;
+            font-weight: bold;
+            color: #593b2b;
+        }
+
+        .calculator-box input[type="number"],
+        .calculator-box select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .gender-options {
+            margin: 10px 0;
+        }
+
+        .gender-options label {
+            display: inline-block;
+            margin-right: 15px;
+            font-weight: normal;
+        }
+
+        .gender-options input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .glow-button {
+            background: #79543c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .glow-button:hover {
+            background: #4e3425;
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5eee6;
+            border-radius: 10px;
+            color: #593b2b;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* MEALS */
+
+        .meals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .meal-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .meal-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        .meal-info {
+            padding: 18px;
+        }
+
+        .meal-info h3 {
+            color: #593b2b;
+            margin-bottom: 10px;
+        }
+
+        .meal-info p {
+            color: #777;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .meal-calories {
+            display: inline-block;
+            color: #79543c;
+            background: #f5eee6;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .contact-box p {
+            margin: 12px;
+            color: #593b2b;
+        }
+
+        .contact-box a {
+            color: #79543c;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            background-color: white;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid lightgray;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+            .nav_logo {
+                display: block;
+                margin: 0 0 10px;
+                text-align: center;
+            }
+
+            nav {
+                display: block;
+                text-align: center;
+            }
+
+            .nav__links li {
+                margin: 5px;
+            }
+
+            .about-image, .about-content {
+                width: 100%;
+                margin: 0;
+            }
+
+            .about-content {
+                margin-top: 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .home h1 {
+                font-size: 30px;
+            }
+
+            .glow-title {
+                font-size: 25px;
+            }
+
+            .calculator-box {
+                padding: 20px;
+            }
         }
     </style>
 </head>
+
 <body>
+
+    <!-- HEADER -->
 
     <header class="header">
         <div class="container">
-            <div class="nav_logo">
-                <a href="index.html">
-                    <img src="logo.jpg" alt="GlowCal logo" />
-                </a>
-            </div>
+
+      <div class="nav_logo">
+    <a href="#home">
+        <img src="logo.jpg" alt="GlowCal logo" style="width: 90px; vertical-align: middle;" />
+    </a>
+</div>
+
+
             <nav>
-                <ul class="nav__links" id="nav-links">
-                    <li><a href="index.html">HOME</a></li>
-                    <li><a href="about.html">ABOUT US</a></li>
-                    <li><a href="tools.html">CALORIE CALCULATOR</a></li>
-                    <li><a href="resources.html">RESOURCE HUB</a></li>
-                    <li><a href="stories.html">REVIEWS</a></li>
-                    <li><a href="services.html">SUPPORT</a></li>
-                    <li><a href="contact.html">CONTACT US</a></li>
-                </ul>
+               <ul class="nav__links" id="nav-links">
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#about">ABOUT US</a></li>
+    <li><a href="#calorie-calculator">CALORIE CALCULATOR</a></li>
+    <li><a href="#choose-your-meals">MEALS</a></li>
+    <li><a href="stories.html">REVIEWS</a></li>
+    <li><a href="resources.html">SUPPORT</a></li>
+    <li><a href="#contact">CONTACT US</a></li>
+</ul>
+
             </nav>
+
         </div>
     </header>
 
     <main>
-        <section class="section-block">
+
+        <!-- HOME -->
+
+        <section id="home" class="home">
             <div class="container">
-                <span class="eyebrow">Resource Hub</span>
-                <h2>Educational Articles</h2>
 
-                <div class="card">
-                    <div class="article-img-box">
-                        <img src="label.jpg" alt="Nutrition facts label on food package" />
-                    </div>
-                    <div class="article-text-box">
-                        <span class="eyebrow">Food Packaging Guide</span>
-                        <h3>How to Read a Nutrition Facts Label</h3>
-                        <p>Before buying packaged snacks, check the serving size and calories per serving at the top of the label. This helps you know the exact energy you are getting from the whole package.</p>
-                    </div>
+                <h1>GlowCAL Calorie Calculator</h1>
+
+                <p>
+                    Make your food choices easier and explore
+                    delicious meals with GlowCal.
+                </p>
+
+                <a href="#choose-your-meals" class="btn">
+                    Choose Your Meals
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    Our Origin
+                </a>
+
+            </div>
+        </section>
+
+        <!-- ABOUT US -->
+
+        <section id="about" class="about-us-section">
+            <div class="container">
+
+                <div class="about-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=700&auto=format&fit=crop&q=85"
+                        alt="Healthy food ingredients">
                 </div>
 
-                <div class="card">
-                    <div class="article-img-box">
-                        <img src="meal.jpg" alt="Healthy restaurant meal" />
-                    </div>
-                    <div class="article-text-box">
-                        <span class="eyebrow">Healthy Restaurant Habits</span>
-                        <h3>Eating Out: How to Make Smart Meal Choices</h3>
-                        <p>Restaurant meals often contain hidden calories from oils, sauces, and large sides. Making simple swaps—like choosing grilled dishes, ordering a fresh salad side, and drinking water—keeps your meal balanced and light.</p>
-                    </div>
-                </div>
+                <div class="about-content">
 
-                <div class="card">
-                    <div class="article-img-box">
-                        <img src="portion.jpg" alt="Healthy divided plate portions" />
-                    </div>
-                    <div class="article-text-box">
-                        <span class="eyebrow">The Healthy Plate Method</span>
-                        <h3>Why Portion Size Matters</h3>
-                        <p>Eating too much of any food adds extra calories to your day. Dividing your plate into clear sections for vegetables, protein, and carbs helps you control portions without needing to weigh your food.</p>
-                    </div>
-                </div>
+                    <span class="eyebrow">About Us</span>
 
-                <span class="eyebrow">Learn Visually</span>
-                <h2>Educational Video: Basics of Calories</h2>
-                <div class="media-box">
-                    <p style="font-weight: bold; margin-bottom: 12px;">Watch this short video to understand what a calorie is and how your body uses energy:</p>
-                    <video width="440" height="260" controls>
-                        <source src="calories.mp4" type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
+                    <h2>Your Choices Matter</h2>
 
-                <span class="eyebrow">Quick Comparison</span>
-                <h2>Infographic: Daily Food Calories at a Glance</h2>
-                <div class="media-box">
-                    <figure>
-                        <img class="infographic-img" src="infographic.jpg" alt="Infographic comparing common food calories" />
-                       
-                    </figure>
-                </div>
+                    <p>
+                        In today’s age of fast food and quick-ready meals,
+                        people find themselves gravitating to healthier
+                        options at their favorite sit down restaurants.
+                        Our website aims to make this decision easier
+                        for you, by allowing you to read the calorie
+                        contents of your favorite meals and choosing accordingly.
+                    </p>
 
-                <span class="eyebrow">External Sources</span>
-                <h2>Trusted Nutrition Links</h2>
-                <div class="card">
-                    <ul class="links-list">
-                        <li><a class="ext-link" href="https://who.int" target="_blank">WHO - Nutrition</a></li>
-                        <li><a class="ext-link" href="https://nutrition.gov" target="_blank">Nutrition.gov</a></li>
+                    <ul class="highlights">
+                        <li>
+                            <strong>All inclusive calorie content:</strong>
+                            we aim to showcase the calories in every
+                            single one of your favorite recipe's components.
+                        </li>
+
+                        <li>
+                            <strong>Make your life easier:</strong>
+                            our website helps reduce the general anxiety
+                            that can be associated with dining outside.
+                        </li>
                     </ul>
+
                 </div>
             </div>
         </section>
+
+        <!-- CALORIE CALCULATOR -->
+
+        <section id="calorie-calculator" class="glow-section">
+
+            <h2 class="glow-title">Calorie Calculator</h2>
+
+            <p class="glow-description">
+                Discover an estimate of your daily energy needs.
+            </p>
+
+            <div class="calculator-box">
+
+                <label for="age">Age</label>
+                <input type="number" id="age"
+                       min="18" max="100"
+                       placeholder="Enter your age">
+
+                <label>Gender</label>
+
+                <div class="gender-options">
+
+                    <label>
+                        <input type="radio" name="gender" value="male">
+                        Male
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender" value="female">
+                        Female
+                    </label>
+
+                </div>
+
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight"
+                       placeholder="Enter weight">
+
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height"
+                       placeholder="Enter height">
+
+                <label for="activity">Activity Level</label>
+
+                <select id="activity">
+                    <option value="1.2">Little or no exercise</option>
+                    <option value="1.375">Light exercise</option>
+                    <option value="1.55">Moderate exercise</option>
+                    <option value="1.725">Very active</option>
+                    <option value="1.9">Extra active</option>
+                </select>
+
+                <button class="glow-button"
+                        type="button"
+                        onclick="calculateCalories()">
+                    Calculate
+                </button>
+
+                <div id="result">
+                    Your result will appear here.
+                </div>
+
+                <p style="font-size:12px;color:#777;margin-top:12px;">
+                    For adults 18+ only. This is an educational estimate,
+                    not medical or diet advice.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- CHOOSE YOUR MEALS -->
+
+        <section id="choose-your-meals" class="glow-section">
+
+            <h2 class="glow-title">Choose Your Meals</h2>
+
+            <p class="glow-description">
+                Explore delicious meal ideas and their nutrition.
+            </p>
+
+            <div class="meals-container">
+
+                <div class="meal-card">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&auto=format&fit=crop&q=85"
+                         alt="Chicken quinoa bowl">
+
+                    <div class="meal-info">
+                        <h3>Chicken Quinoa Bowl</h3>
+                        <span class="meal-calories">520 kcal</span>
+                        <p>Protein: 42g</p>
+                        <p>Carbs: 55g</p>
+                        <p>Fat: 14g</p>
+                    </div>
+                </div>
+
+                <div class="meal-card">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&auto=format&fit=crop&q=85"
+                         alt="Salmon with vegetables">
+
+                    <div class="meal-info">
+                        <h3>Salmon with Vegetables</h3>
+                        <span class="meal-calories">560 kcal</span>
+                        <p>Protein: 38g</p>
+                        <p>Carbs: 45g</p>
+                        <p>Fat: 24g</p>
+                    </div>
+                </div>
+
+                <div class="meal-card">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&auto=format&fit=crop&q=85"
+                         alt="Turkey wrap">
+
+                    <div class="meal-info">
+                        <h3>Turkey Wrap</h3>
+                        <span class="meal-calories">430 kcal</span>
+                        <p>Protein: 35g</p>
+                        <p>Carbs: 42g</p>
+                        <p>Fat: 13g</p>
+                    </div>
+                </div>
+
+                <div class="meal-card">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&auto=format&fit=crop&q=85"
+                         alt="Greek yogurt bowl">
+
+                    <div class="meal-info">
+                        <h3>Greek Yogurt Bowl</h3>
+                        <span class="meal-calories">320 kcal</span>
+                        <p>Protein: 22g</p>
+                        <p>Carbs: 42g</p>
+                        <p>Fat: 7g</p>
+                    </div>
+                </div>
+
+                <div class="meal-card">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&auto=format&fit=crop&q=85"
+                         alt="Tofu veggie bowl">
+
+                    <div class="meal-info">
+                        <h3>Tofu Veggie Bowl</h3>
+                        <span class="meal-calories">480 kcal</span>
+                        <p>Protein: 24g</p>
+                        <p>Carbs: 58g</p>
+                        <p>Fat: 17g</p>
+                    </div>
+                </div>
+
+                <div class="meal-card">
+                    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=700&auto=format&fit=crop&q=85"
+                         alt="Egg and avocado toast">
+
+                    <div class="meal-info">
+                        <h3>Egg &amp; Avocado Toast</h3>
+                        <span class="meal-calories">390 kcal</span>
+                        <p>Protein: 20g</p>
+                        <p>Carbs: 35g</p>
+                        <p>Fat: 18g</p>
+                    </div>
+                </div>
+
+            </div>
+
+           
+        </section>
+
+      
+        <!-- CONTACT US -->
+
+        <section id="contact" class="glow-section">
+
+            <h2 class="glow-title">Contact Us</h2>
+
+            <p class="glow-description">
+                Have questions? We would love to hear from you!
+            </p>
+
+            <div class="contact-box">
+
+                <p>
+                    <strong>Location:</strong>
+                    Amman, Jordan
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <a href="mailto:hello@glowcal.example">
+                        hello@glowcal.example
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    +962 6 555 0198
+                </p>
+
+            </div>
+        </section>
+
     </main>
+
+    <!-- FOOTER -->
 
     <footer class="site-footer">
         <div class="container">
             <p>Amman, Jordan.</p>
+            <p>&copy; GlowCal Website</p>
         </div>
     </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        function calculateCalories() {
+
+            let age = Number(document.getElementById("age").value);
+            let weight = Number(document.getElementById("weight").value);
+            let height = Number(document.getElementById("height").value);
+            let activity = Number(document.getElementById("activity").value);
+
+            let gender = document.querySelector(
+                'input[name="gender"]:checked'
+            );
+
+            let result = document.getElementById("result");
+
+            if (
+                age < 18 || age > 100 ||
+                weight <= 0 ||
+                height <= 0 ||
+                !gender
+            ) {
+                result.innerHTML = "Please enter valid information.";
+                return;
+            }
+
+            let bmr;
+
+            if (gender.value === "male") {
+                bmr = (10 * weight) + (6.25 * height)
+                      - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height)
+                      - (5 * age) - 161;
+            }
+
+            let calories = Math.round(bmr * activity);
+
+            result.innerHTML =
+                "Estimated daily energy needs: " +
+                calories + " kcal";
+        }
+    </script>
 
 </body>
 </html>

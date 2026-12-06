@@ -12,21 +12,24 @@
             color: #222222;
             margin: 8px 0;
         }
-        .result-tag {
-            color: brown;
-            font-weight: bold;
-            font-size: 14px;
-        }
         .case-study-box {
-            background-color: white;
-            border: 1px solid brown;
-            border-radius: 8px;
-            padding: 25px;
-            margin-top: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .case-study-box h3 {
+            color: #593b2b;
+            margin-top: 18px;
+            margin-bottom: 8px;
         }
         .case-study-box ol {
             padding-left: 22px;
-            margin: 10px 0 15px 0;
+            margin-bottom: 15px;
+        }
+        .case-study-box li {
+            margin: 6px 0;
         }
         table {
             width: 100%;
@@ -34,16 +37,16 @@
             margin: 15px 0;
         }
         table, th, td {
-            border: 1px solid lightgray;
+            border: 1px solid #e0d6cc;
         }
         th {
-            background-color: brown;
+            background-color: #79543c;
             color: white;
-            padding: 10px;
+            padding: 12px;
             text-align: left;
         }
         td {
-            padding: 10px;
+            padding: 12px;
             background-color: #faf7f2;
         }
     </style>
@@ -53,65 +56,66 @@
     <header class="header">
         <div class="container">
             <div class="nav_logo">
-                <a href="index.html">
-                    <img src="logo.jpg" alt="GlowCal logo" />
-                </a>
-            </div>
+    <a href="index.html#home">
+        <img src="logo.jpg" alt="GlowCal logo" style="width: 90px; vertical-align: middle;" />
+    </a>
+</div>
+
             <nav>
                 <ul class="nav__links" id="nav-links">
-                    <li><a href="index.html">HOME</a></li>
-                    <li><a href="about.html">ABOUT US</a></li>
-                    <li><a href="tools.html">CALORIE CALCULATOR</a></li>
-                    <li><a href="resources.html">RESOURCE HUB</a></li>
+                    <li><a href="index.html#home">HOME</a></li>
+                    <li><a href="index.html#about">ABOUT US</a></li>
+                    <li><a href="index.html#calorie-calculator">CALORIE CALCULATOR</a></li>
+                    <li><a href="index.html#choose-your-meals">MEALS</a></li>
                     <li><a href="stories.html">REVIEWS</a></li>
-                    <li><a href="services.html">SUPPORT</a></li>
-                    <li><a href="contact.html">CONTACT US</a></li>
+                    <li><a href="resources.html">SUPPORT</a></li>
+                    <li><a href="index.html#contact">CONTACT US</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main>
-        <section class="section-block">
+        <section class="glow-section">
             <div class="container">
                 <span class="eyebrow">Reviews &amp; Success Stories</span>
-                <h2>What Users Say</h2>
-                <p style="margin-bottom: 20px;">Read how students and everyday users improved their daily eating habits using GlowCal:</p>
+                <h2 class="glow-title">What Users Say</h2>
+                <p class="glow-description">Read how students and everyday users improved their daily eating habits using GlowCal.</p>
 
                 <div class="card">
                     <span class="eyebrow">User 1 &bull; University Student</span>
                     <h3>Lina - 22</h3>
                     <p class="quote-text">&quot;I did not know how many calories a fast-food combo has. Now I check the meal details on GlowCal before I order on campus.&quot;</p>
-                    <p class="result-tag">Key Takeaway: Switched from large combos to regular balanced meals.</p>
+                    <span class="badge-pill">Switched from large combos to regular balanced meals</span>
                 </div>
 
                 <div class="card">
                     <span class="eyebrow">User 2 &bull; Office Worker</span>
                     <h3>Omar - 25</h3>
                     <p class="quote-text">&quot;The tools are simple and quick. I use them with my friends at lunch to compare restaurant options.&quot;</p>
-                    <p class="result-tag">Key Takeaway: Better awareness of hidden calories in sauces and drinks.</p>
+                    <span class="badge-pill">Better awareness of hidden calories in sauces and drinks</span>
                 </div>
 
                 <div class="card">
                     <span class="eyebrow">User 3 &bull; Design Student</span>
                     <h3>Rana - 20</h3>
                     <p class="quote-text">&quot;The educational articles helped me understand portion sizes and how to read nutrition labels easily.&quot;</p>
-                    <p class="result-tag">Key Takeaway: Uses the healthy plate method for daily lunches.</p>
+                    <span class="badge-pill">Uses the healthy plate method for daily lunches</span>
                 </div>
 
                 <div class="card">
                     <span class="eyebrow">User 4 &bull; Beginner Runner</span>
                     <h3>Tariq - 23</h3>
                     <p class="quote-text">&quot;I used to grab random packaged snacks after workouts. Checking the GlowCal guide helped me pick healthier energy snacks.&quot;</p>
-                    <p class="result-tag">Key Takeaway: Replaced sugary snacks with balanced post-workout food.</p>
+                    <span class="badge-pill">Replaced sugary snacks with balanced post-workout food</span>
                 </div>
 
                 <div class="case-study-box">
                     <span class="eyebrow">Group Experience</span>
-                    <h2>Case Study: A University Student Group</h2>
+                    <h2 class="glow-title">Case Study: A University Student Group</h2>
                     <p>A group of university students used <strong>GlowCal</strong> for two weeks to track and review their daily lunch choices on campus.</p>
 
-                    <h3 style="margin-top: 15px;">Steps They Followed:</h3>
+                    <h3>Steps They Followed:</h3>
                     <ol>
                         <li>Checked nutrition labels on packaged drinks and snacks before buying.</li>
                         <li>Compared regular meal sizes with large combo meals using GlowCal guides.</li>
@@ -142,7 +146,8 @@
                         </tr>
                     </table>
 
-                                   </div>
+                    <p style="font-size: 13px; color: #777777;"><em>(Note: This is a fictional case study created for project awareness.)</em></p>
+                </div>
             </div>
         </section>
     </main>
